@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiteraHub - Premium Social Reading Experience</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Playfair Display (Classy Serif) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#F0F4F8',
+                            100: '#D9E2EC',
+                            200: '#BCCCDC',
+                            300: '#9FB3C8',
+                            400: '#829AB1',
+                            500: '#627D98',
+                            600: '#486581',
+                            700: '#334E68',
+                            800: '#1E3A5F', // Primary Navy Blue
+                            900: '#102A43',
+                        },
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#FAF7F2', // Warm Cream Background
+                            200: '#F5EFEB',
+                            300: '#EAE1D9',
+                            400: '#DDD0C4',
+                        },
+                        gold: {
+                            400: '#E5B83E',
+                            500: '#D4A017', // Elegant Gold Accent
+                            600: '#B8860B',
+                        }
+                    },
+                    borderRadius: {
+                        '2xl': '16px',
+                        '3xl': '24px',
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 30px rgb(30, 58, 95, 0.04)',
+                        'gold-glow': '0 0 20px rgba(212, 160, 23, 0.15)',
+                        'card-hover': '0 12px 40px rgb(30, 58, 95, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAF7F2;
+            color: #1E3A5F;
+        }
+        
+        /* Custom Smooth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DDD0C4;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4A017;
+        }
+        
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Elegant Indicator for Navigation Tab */
+        .active-tab-indicator::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            right: 25%;
+            height: 3px;
+            background-color: #D4A017;
+            border-radius: 9999px;
+        }
+
+        /* Standardized Book Spine shadow style */
+        .book-spine-shadow {
+            box-shadow: -12px 10px 24px -10px rgba(30, 58, 95, 0.25), 
+                        -2px 0px 5px 0px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row antialiased">
+
+<!-- SIDEBAR SKENARIO (Khusus untuk Penguji/Dosen saat presentasi sistem) -->
+<aside class="w-full md:w-80 bg-navy-900 border-b md:border-b-0 md:border-r border-navy-800/50 p-6 flex flex-col justify-between shrink-0 z-30 text-white">
+    <div>
+        <div class="flex items-center space-x-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-gold-500 to-amber-400 flex items-center justify-center text-navy-900 font-bold text-lg shadow-gold-glow">
+                <i class="fa-solid fa-graduation-cap text-base"></i>
+            </div>
+            <div>
+                <h2 class="text-xs font-bold text-cream-100 tracking-wider uppercase">Panel Penelitian</h2>
+                <span class="text-[10px] text-gold-500 font-mono font-bold tracking-wider">PROTOTIPE HIGH-FIDELITY v4.0</span>
+            </div>
+        </div>
+        
+        <div class="bg-navy-800/60 p-4 rounded-xl mb-6 border border-navy-700/50">
+            <h3 class="text-[10px] font-bold text-gold-500 uppercase tracking-widest mb-1.5"><i class="fa-solid fa-layer-group mr-1.5"></i> Topik Penelitian</h3>
+            <p class="text-xs text-cream-200 font-normal leading-relaxed">Analisis "Social Reading Hub" & Media Review Terhadap Peningkatan Interaksi Komparatif Pemustaka Digital</p>
+        </div>
+
+        <nav class="space-y-2">
+            <span class="text-[10px] text-navy-400 font-bold uppercase tracking-wider block mb-2">Simulasi Alur Penggunaan</span>
+            
+            <button onclick="switchScreen('beranda')" id="btn-scen-beranda" class="w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all bg-gold-500 text-navy-900 font-bold text-xs shadow-lg shadow-gold-500/10">
+                <span class="flex items-center"><i class="fa-solid fa-house mr-3 w-4 text-center"></i> Layar 1: Beranda Website</span>
+                <i class="fa-solid fa-chevron-right text-[9px]"></i>
+            </button>
+
+            <button onclick="switchScreen('detail')" id="btn-scen-detail" class="w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all bg-navy-800/40 text-navy-300 hover:bg-navy-800 hover:text-white font-medium text-xs border border-transparent hover:border-navy-700/50">
+                <span class="flex items-center"><i class="fa-solid fa-book-open mr-3 w-4 text-center"></i> Layar 2: Detail Buku (Hujan)</span>
+                <i class="fa-solid fa-chevron-right text-[9px]"></i>
+            </button>
+
+            <button onclick="switchScreen('catatan')" id="btn-scen-catatan" class="w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all bg-navy-800/40 text-navy-300 hover:bg-navy-800 hover:text-white font-medium text-xs border border-transparent hover:border-navy-700/50">
+                <span class="flex items-center"><i class="fa-solid fa-comments mr-3 w-4 text-center"></i> Layar 3: Catatan Pembaca</span>
+                <i class="fa-solid fa-chevron-right text-[9px]"></i>
+            </button>
+
+            <button onclick="switchScreen('form')" id="btn-scen-form" class="w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all bg-navy-800/40 text-navy-300 hover:bg-navy-800 hover:text-white font-medium text-xs border border-transparent hover:border-navy-700/50">
+                <span class="flex items-center"><i class="fa-solid fa-pen-to-square mr-3 w-4 text-center"></i> Layar 4: Form Kontribusi</span>
+                <i class="fa-solid fa-chevron-right text-[9px]"></i>
+            </button>
+        </nav>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-navy-800/80">
+        <div class="bg-navy-800/50 p-4 rounded-xl text-[11px] text-cream-200 leading-relaxed border border-navy-700/30">
+            <span class="font-bold text-white block mb-1"><i class="fa-solid fa-lightbulb mr-1.5 text-gold-500"></i> Petunjuk Presentasi:</span>
+            Isi kontribusi sosial Anda di <span class="text-gold-500 font-bold hover:underline cursor-pointer" onclick="switchScreen('form')">Layar 4</span>. Ulasan Anda akan otomatis dirender lengkap dengan tombol interaksi sosial dinamis di <span class="text-gold-500 font-bold hover:underline cursor-pointer" onclick="switchScreen('catatan')">Layar 3</span>.
+        </div>
+        <p class="text-[10px] text-navy-500 mt-4 text-center font-medium">Sistem Informasi Perpustakaan © 2026</p>
+    </div>
+</aside>
+
+<!-- UTAMA PLATFORM WEB PERPUSTAKAAN -->
+<main class="flex-1 flex flex-col min-w-0 bg-cream-100 overflow-y-auto">
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="sticky top-0 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 px-6 py-4 flex flex-col lg:flex-row items-center justify-between gap-4 z-20 shadow-sm">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchScreen('beranda')">
+            <div class="w-9 h-9 rounded-xl bg-navy-800 flex items-center justify-center text-cream-100 font-extrabold text-base shadow-soft">
+                L
+            </div>
+            <span class="font-serif font-bold text-xl tracking-wide text-navy-800">Litera<span class="text-gold-500 font-semibold italic">Hub</span></span>
+        </div>
+
+        <!-- Kolom Pencarian Global -->
+        <div class="relative w-full max-w-lg">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-navy-400">
+                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+            </span>
+            <input type="text" placeholder="Cari buku, penulis, kutipan favorit, atau video review..." class="w-full bg-white border border-cream-300 rounded-xl py-2.5 pl-11 pr-4 text-xs text-navy-800 placeholder-navy-400 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 shadow-sm transition-all">
+        </div>
+
+        <!-- Menu Navigasi & Profil Pengguna -->
+        <div class="flex items-center space-x-6">
+            <nav class="hidden xl:flex items-center space-x-6 text-xs font-semibold text-navy-600">
+                <a href="javascript:void(0)" onclick="switchScreen('beranda')" class="hover:text-gold-500 transition-all">Beranda</a>
+                <a href="javascript:void(0)" onclick="switchScreen('detail')" class="hover:text-gold-500 transition-all">Koleksi Buku</a>
+                <a href="javascript:void(0)" onclick="switchScreen('catatan')" class="hover:text-gold-500 transition-all flex items-center gap-1.5"><span class="w-2 h-2 bg-gold-500 rounded-full animate-pulse"></span> Catatan Pembaca</a>
+                <a href="javascript:void(0)" class="text-navy-300 cursor-not-allowed">Hubungi Layanan</a>
+            </nav>
+            
+            <div class="h-6 w-[1px] bg-cream-300 hidden xl:block"></div>
+
+            <!-- Profil User (Telah Diubah ke Zakiah - Mahasiswi Ilmu Perpustakaan) -->
+            <div class="flex items-center space-x-3 bg-white/60 p-1.5 pr-3 rounded-xl border border-cream-200">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Avatar Pengguna" class="w-8 h-8 rounded-lg object-cover border border-cream-300 shadow-sm">
+                <div class="text-left">
+                    <p class="text-[11px] font-bold text-navy-800 leading-tight">Zakiah</p>
+                    <p class="text-[9px] text-gold-500 font-bold tracking-wider uppercase">Mahasiswi Ilmu Perpustakaan</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA BERDASARKAN LAYAR -->
+    <div class="flex-1 p-6 lg:p-8 max-w-7xl mx-auto w-full transition-all duration-300">
+
+        <!-- ========================================== -->
+        <!-- LAYAR 1 – BERANDA WEBSITE PERPUSTAKAAN -->
+        <!-- ========================================== -->
+        <section id="screen-beranda" class="space-y-10 block">
+            
+            <!-- Cozy & Elegant Hero Banner -->
+            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-navy-800 via-navy-700 to-navy-900 text-white p-8 md:p-12 lg:p-16 shadow-soft flex flex-col md:flex-row items-center justify-between gap-8 border border-navy-800">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80')] opacity-5 mix-blend-overlay"></div>
+                <div class="relative max-w-2xl space-y-5 z-10">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold bg-gold-500/10 text-gold-500 border border-gold-500/20 uppercase tracking-widest">
+                        Ruang Temu Literasi Digital
+                    </span>
+                    <h1 class="text-3xl md:text-5xl font-serif font-bold text-cream-100 leading-tight">
+                        Eksplorasi Ilmu Lewat <span class="text-gold-500 italic">Interaksi Sosial</span>
+                    </h1>
+                    <p class="text-xs md:text-sm text-cream-200 leading-relaxed max-w-lg font-light">
+                        Nikmati ribuan koleksi ilmiah, novel, dan jurnal digital. Diskusikan kutipan favorit Anda secara real-time dengan fitur inovasi penelitian <span class="text-gold-500 font-bold">Social Reading (Catatan Pembaca)</span>.
+                    </p>
+                    <div class="pt-3 flex flex-wrap gap-3.5">
+                        <button onclick="switchScreen('detail')" class="bg-gold-500 hover:bg-gold-600 text-navy-800 font-extrabold text-xs px-6 py-3.5 rounded-xl transition-all shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-compass"></i> JELAJAHI KOLEKSI
+                        </button>
+                        <button onclick="switchScreen('catatan')" class="bg-white/10 hover:bg-white/15 text-cream-100 border border-white/20 font-bold text-xs px-6 py-3.5 rounded-xl transition-all flex items-center gap-2 backdrop-blur-sm">
+                            <i class="fa-solid fa-comments text-gold-500"></i> BUKA HUB SOSIAL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modern Graphic Feature Banner Panel -->
+                <div class="relative hidden md:block w-72 shrink-0 z-10">
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl backdrop-blur-md shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[9px] text-gold-500 font-bold uppercase tracking-widest">Aktivitas Terkini</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        </div>
+                        <div class="space-y-3.5">
+                            <div class="flex items-center gap-2.5">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80" class="w-7 h-7 rounded-full object-cover">
+                                <div class="text-[10px]">
+                                    <p class="font-bold text-cream-100">Dian Sastro</p>
+                                    <p class="text-cream-300">Mengulas novel <strong class="text-gold-500">Hujan</strong></p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=80&q=80" class="w-7 h-7 rounded-full object-cover">
+                                <div class="text-[10px]">
+                                    <p class="font-bold text-cream-100">Budi Hartono</p>
+                                    <p class="text-cream-300">Menyukai kutipan hlm. 142</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Kategori & Statistik Cepat -->
+            <div class="bg-white p-5 rounded-2xl border border-cream-200 flex flex-wrap items-center justify-between gap-4 shadow-soft">
+                <div class="flex items-center space-x-3 flex-wrap gap-2">
+                    <span class="text-xs font-bold text-navy-700 uppercase tracking-wider"><i class="fa-solid fa-sliders mr-2 text-gold-500"></i> Kategori Terpilih:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button class="bg-gold-500/10 text-gold-600 border border-gold-500/20 text-[10px] font-bold px-3.5 py-2 rounded-xl">Fiksi & Sastra</button>
+                        <button class="text-navy-500 hover:text-navy-800 text-[10px] font-semibold px-3.5 py-2 rounded-xl">Sains & Teknologi</button>
+                        <button class="text-navy-500 hover:text-navy-800 text-[10px] font-semibold px-3.5 py-2 rounded-xl">Biografi</button>
+                    </div>
+                </div>
+                <div class="text-xs text-navy-500 font-semibold bg-cream-50 px-4 py-2 rounded-xl border border-cream-200">
+                    Menampilkan <span class="text-navy-800 font-extrabold">14.235</span> Koleksi Digital
+                </div>
+            </div>
+
+            <!-- Daftar Buku Populer -->
+            <div class="space-y-6">
+                <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+                    <h2 class="text-xl md:text-2xl font-serif font-bold text-navy-800 flex items-center">
+                        <i class="fa-solid fa-fire mr-3 text-gold-500"></i> Rekomendasi Mingguan Terpopuler
+                    </h2>
+                    <span onclick="switchScreen('detail')" class="text-xs font-bold text-gold-500 cursor-pointer hover:text-gold-600 hover:underline flex items-center gap-1">Lihat Koleksi Lengkap <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Buku Utama: Hujan Karya Tere Liye -->
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 hover:border-gold-500/40 transition-all duration-300 transform hover:-translate-y-2 flex flex-col h-full cursor-pointer group shadow-soft hover:shadow-card-hover" onclick="goToBookDetail('hujan')">
+                        <div class="relative rounded-xl overflow-hidden mb-5 bg-gradient-to-br from-navy-800 via-navy-700 to-navy-900 h-64 flex items-center justify-center p-6 shadow-md shadow-navy-800/10">
+                            <div class="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/25 via-black/10 to-transparent z-10"></div>
+                            <div class="text-center space-y-2 z-10 p-2">
+                                <span class="text-[9px] font-bold tracking-widest text-gold-500 uppercase">Tere Liye</span>
+                                <h3 class="font-serif font-extrabold text-2xl leading-tight text-white tracking-wide">HUJAN</h3>
+                                <p class="text-[8px] text-cream-300 font-medium">Novel Fiksi Ilmiah & Keikhlasan</p>
+                            </div>
+                            <div class="absolute bottom-3 right-3 text-4xl opacity-10 text-white"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] text-navy-400 font-bold bg-cream-100 px-2 py-0.5 rounded-lg border border-cream-200">Novel / Sci-Fi</span>
+                                    <span class="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-100 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tersedia</span>
+                                </div>
+                                <h4 class="text-sm font-bold text-navy-800 group-hover:text-gold-500 transition-all">Hujan</h4>
+                                <p class="text-xs text-navy-500 font-medium mt-0.5">Tere Liye</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-cream-200 flex items-center justify-between text-xs text-navy-500">
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-star text-gold-500"></i> <strong class="text-navy-800 font-extrabold">4.8</strong></span>
+                                <span class="font-bold text-navy-700"><i class="fa-solid fa-comments text-gold-500 mr-1.5"></i> <span class="summary-reviews-count">14</span> Catatan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buku Populer 2 -->
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 hover:border-gold-500/40 transition-all duration-300 transform hover:-translate-y-2 flex flex-col h-full cursor-pointer group shadow-soft hover:shadow-card-hover" onclick="goToBookDetail('bumi')">
+                        <div class="relative rounded-xl overflow-hidden mb-5 bg-gradient-to-br from-amber-800 via-amber-700 to-amber-900 h-64 flex items-center justify-center p-6 shadow-md shadow-navy-800/10">
+                            <div class="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/25 via-black/10 to-transparent z-10"></div>
+                            <div class="text-center space-y-2 z-10 p-2">
+                                <span class="text-[9px] font-bold tracking-widest text-gold-500 uppercase">Pramoedya Ananta Toer</span>
+                                <h3 class="font-serif font-extrabold text-lg leading-tight text-white tracking-wide">BUMI MANUSIA</h3>
+                                <p class="text-[8px] text-cream-300 font-medium">Tetralogi Buru</p>
+                            </div>
+                            <div class="absolute bottom-3 right-3 text-4xl opacity-10 text-white"><i class="fa-solid fa-feather"></i></div>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] text-navy-400 font-bold bg-cream-100 px-2 py-0.5 rounded-lg border border-cream-200">Fiksi Sejarah</span>
+                                    <span class="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-100 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tersedia</span>
+                                </div>
+                                <h4 class="text-sm font-bold text-navy-800 group-hover:text-gold-500 transition-all">Bumi Manusia</h4>
+                                <p class="text-xs text-navy-500 font-medium mt-0.5">Pramoedya Ananta Toer</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-cream-200 flex items-center justify-between text-xs text-navy-500">
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-star text-gold-500"></i> <strong class="text-navy-800 font-extrabold">4.9</strong></span>
+                                <span class="font-bold text-navy-700"><i class="fa-solid fa-comments text-gold-500 mr-1.5"></i> 32 Catatan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buku Populer 3 -->
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 hover:border-gold-500/40 transition-all duration-300 transform hover:-translate-y-2 flex flex-col h-full cursor-pointer group shadow-soft hover:shadow-card-hover" onclick="goToBookDetail('rekayasa')">
+                        <div class="relative rounded-xl overflow-hidden mb-5 bg-gradient-to-br from-emerald-800 via-emerald-700 to-emerald-900 h-64 flex items-center justify-center p-6 shadow-md shadow-navy-800/10">
+                            <div class="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/25 via-black/10 to-transparent z-10"></div>
+                            <div class="text-center space-y-2 z-10 p-2">
+                                <span class="text-[9px] font-bold tracking-widest text-gold-500 uppercase">Doni Setiawan</span>
+                                <h3 class="font-serif font-extrabold text-lg leading-tight text-white tracking-wide">REKAYASA SISTEM</h3>
+                                <p class="text-[8px] text-cream-300 font-medium">Panduan Sistem Digital</p>
+                            </div>
+                            <div class="absolute bottom-3 right-3 text-4xl opacity-10 text-white"><i class="fa-solid fa-network-wired"></i></div>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] text-navy-400 font-bold bg-cream-100 px-2 py-0.5 rounded-lg border border-cream-200">Akademik / Sains</span>
+                                    <span class="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-100 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tersedia</span>
+                                </div>
+                                <h4 class="text-sm font-bold text-navy-800 group-hover:text-gold-500 transition-all">Rekayasa Sistem Informasi</h4>
+                                <p class="text-xs text-navy-500 font-medium mt-0.5">Dr. Doni Setiawan</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-cream-200 flex items-center justify-between text-xs text-navy-500">
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-star text-gold-500"></i> <strong class="text-navy-800 font-extrabold">4.6</strong></span>
+                                <span class="font-bold text-navy-700"><i class="fa-solid fa-comments text-gold-500 mr-1.5"></i> 14 Catatan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buku Populer 4 -->
+                    <div class="bg-white rounded-2xl p-5 border border-cream-200 hover:border-gold-500/40 transition-all duration-300 transform hover:-translate-y-2 flex flex-col h-full cursor-not-allowed group shadow-soft hover:shadow-card-hover opacity-95">
+                        <div class="relative rounded-xl overflow-hidden mb-5 bg-gradient-to-br from-purple-800 via-purple-700 to-purple-900 h-64 flex items-center justify-center p-6 shadow-md shadow-navy-800/10">
+                            <div class="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/25 via-black/10 to-transparent z-10"></div>
+                            <div class="text-center space-y-2 z-10 p-2">
+                                <span class="text-[9px] font-bold tracking-widest text-gold-500 uppercase">Dee Lestari</span>
+                                <h3 class="font-serif font-extrabold text-lg leading-tight text-white tracking-wide">AROMA KARSA</h3>
+                                <p class="text-[8px] text-cream-300 font-medium">Petualangan Indrawi</p>
+                            </div>
+                            <div class="absolute bottom-3 right-3 text-4xl opacity-10 text-white"><i class="fa-solid fa-flask"></i></div>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] text-navy-400 font-bold bg-cream-100 px-2 py-0.5 rounded-lg border border-cream-200">Fiksi / Fantasi</span>
+                                    <span class="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-100 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tersedia</span>
+                                </div>
+                                <h4 class="text-sm font-bold text-navy-800 group-hover:text-gold-500 transition-all">Aroma Karsa</h4>
+                                <p class="text-xs text-navy-500 font-medium mt-0.5">Dee Lestari</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-cream-200 flex items-center justify-between text-xs text-navy-500">
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-star text-gold-500"></i> <strong class="text-navy-800 font-extrabold">4.7</strong></span>
+                                <span class="font-bold text-navy-700"><i class="fa-solid fa-comments text-gold-500 mr-1.5"></i> 25 Catatan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian: Buku Paling Banyak Didiskusikan -->
+            <div class="bg-white p-6 md:p-8 rounded-2xl border border-cream-200 space-y-6 shadow-soft">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <h3 class="text-lg md:text-xl font-serif font-bold text-navy-800 flex items-center gap-2.5">
+                            <i class="fa-solid fa-comments text-gold-500"></i> Aktivitas Social Reading Terkini
+                        </h3>
+                        <p class="text-xs text-navy-500">Interaksi hangat dan catatan kecil yang ditinggalkan pemustaka lain di rak buku virtual.</p>
+                    </div>
+                    <button onclick="switchScreen('catatan')" class="bg-cream-100 hover:bg-cream-200 border border-cream-300 text-xs font-bold text-navy-800 px-5 py-3 rounded-xl transition-all flex items-center gap-1.5 shadow-sm">
+                        Buka Ruang Diskusi <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Preview Diskusi 1 -->
+                    <div class="bg-cream-50 p-5 rounded-2xl border border-cream-200 flex items-start space-x-4 hover:border-gold-500/20 transition-all shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="Avatar" class="w-11 h-11 rounded-xl object-cover shadow-sm border border-cream-300">
+                        <div class="flex-1 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-navy-800">Dian Sastrowardoyo</span>
+                                <span class="text-[10px] text-navy-400 font-semibold">2 jam yang lalu</span>
+                            </div>
+                            <p class="text-[11px] text-gold-600 font-bold tracking-wide uppercase"><i class="fa-solid fa-book-open mr-1"></i> Catatan Pada "Hujan"</p>
+                            <p class="text-xs text-navy-700 italic leading-relaxed">"Gaya penyampaian fiksi ilmiah yang dipadukan dengan kehangatan relasi manusia terasa sangat alami..."</p>
+                        </div>
+                    </div>
+                    <!-- Preview Diskusi 2 -->
+                    <div class="bg-cream-50 p-5 rounded-2xl border border-cream-200 flex items-start space-x-4 hover:border-gold-500/20 transition-all shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Avatar" class="w-11 h-11 rounded-xl object-cover shadow-sm border border-cream-300">
+                        <div class="flex-1 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-navy-800">Budi Sudarsono</span>
+                                <span class="text-[10px] text-navy-400 font-semibold">5 jam yang lalu</span>
+                            </div>
+                            <p class="text-[11px] text-gold-600 font-bold tracking-wide uppercase"><i class="fa-solid fa-book-open mr-1"></i> Catatan Pada "Bumi Manusia"</p>
+                            <p class="text-xs text-navy-700 italic leading-relaxed">"Penjabaran realitas penjajahan dari sisi psikologis Minke sangat mengubah sudut pandang saya..."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- LAYAR 2 – HALAMAN DETAIL BUKU -->
+        <!-- ========================================== -->
+        <section id="screen-detail" class="space-y-8 hidden">
+            <!-- Breadcrumbs -->
+            <div class="flex items-center space-x-2.5 text-xs font-semibold text-navy-500">
+                <span class="hover:text-gold-500 cursor-pointer transition-all" onclick="switchScreen('beranda')">Beranda</span>
+                <span>/</span>
+                <span class="hover:text-gold-500 cursor-pointer transition-all">Koleksi Fiksi</span>
+                <span>/</span>
+                <span class="text-navy-800 font-extrabold">Detail "Hujan"</span>
+            </div>
+
+            <!-- Grid Layout Detail Buku -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Sisi Kiri: Cover Buku & Metadata (4 Kolom) -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-white rounded-2xl p-6 flex flex-col items-center justify-center border border-cream-200 shadow-soft">
+                        <div class="relative bg-gradient-to-br from-navy-800 via-navy-700 to-navy-900 rounded-xl p-8 w-full max-w-[240px] flex items-center justify-center overflow-hidden group aspect-[3/4] book-spine-shadow transition-all duration-300 hover:scale-[1.02]">
+                            <div class="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/25 via-black/10 to-transparent z-10"></div>
+                            
+                            <div class="text-center space-y-4 py-8 z-10">
+                                <span class="text-[10px] font-bold tracking-widest text-gold-500 uppercase">Novel Tere Liye</span>
+                                <h2 class="font-serif font-extrabold text-3xl leading-tight text-white tracking-wide">HUJAN</h2>
+                                <p class="text-xs text-cream-200">Kisah Keikhlasan & Kehilangan</p>
+                                <div class="pt-4 flex justify-center text-4xl text-gold-500 opacity-80 group-hover:scale-110 transition-all"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics Summary for Book Detail -->
+                        <div class="w-full mt-6 grid grid-cols-3 gap-2 text-center border-t border-cream-200 pt-5">
+                            <div>
+                                <span class="block text-sm font-extrabold text-navy-800">4.8</span>
+                                <span class="text-[9px] text-navy-400 font-bold uppercase tracking-wider">Rating</span>
+                            </div>
+                            <div class="border-x border-cream-200">
+                                <span class="block text-sm font-extrabold text-navy-800 detail-count-reviews-label">14</span>
+                                <span class="text-[9px] text-navy-400 font-bold uppercase tracking-wider">Catatan</span>
+                            </div>
+                            <div>
+                                <span class="block text-sm font-extrabold text-navy-800">2</span>
+                                <span class="text-[9px] text-navy-400 font-bold uppercase tracking-wider">Video</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meta Informasi Buku -->
+                    <div class="bg-white p-5 rounded-2xl border border-cream-200 space-y-3.5 shadow-soft">
+                        <div class="flex justify-between items-center text-xs pb-2 border-b border-cream-200/50">
+                            <span class="text-navy-400 font-medium">Status Salinan</span>
+                            <span class="text-emerald-700 bg-emerald-50 border border-emerald-100 font-bold px-2.5 py-1 rounded-lg">12 Tersedia (E-Book)</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-navy-400 font-medium">Penerbit</span>
+                            <span class="text-navy-800 font-bold">Gramedia Pustaka Utama</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-navy-400 font-medium">Tahun Terbit</span>
+                            <span class="text-navy-800 font-bold">2016</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-navy-400 font-medium">ISBN</span>
+                            <span class="text-navy-800 font-bold font-mono">978-602-03-2478-4</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Pinjam / Baca -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button onclick="simulateBorrow()" class="flex-1 bg-gold-500 hover:bg-gold-600 text-navy-800 font-extrabold text-xs py-4 px-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> BACA SEKARANG (EPUB)
+                        </button>
+                        <button onclick="simulateBookmark()" class="bg-white hover:bg-cream-100 border border-cream-300 text-navy-800 font-bold text-xs p-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-regular fa-bookmark"></i> Simpan Rak
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Detail Buku & Konten Sosial (8 Kolom) -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="space-y-3 bg-white p-6 rounded-2xl border border-cream-200 shadow-soft">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="bg-gold-500/15 text-gold-700 border border-gold-500/20 text-[10px] font-bold px-3 py-1 rounded-lg uppercase tracking-wider">Fiksi Best Seller</span>
+                            <div class="flex items-center text-gold-500 text-xs gap-1">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-navy-400 ml-1.5 font-bold text-[11px]">(4.8 / 5.0 oleh 120 Pemustaka)</span>
+                            </div>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-serif font-bold text-navy-800">Hujan</h1>
+                        <p class="text-xs md:text-sm text-navy-500 font-medium">Karya <span class="text-gold-500 font-bold">Tere Liye</span> • Genre: Fiksi Ilmiah, Drama, Romansa</p>
+                    </div>
+
+                    <!-- TAB MENU DETAIL BUKU -->
+                    <div class="border-b border-cream-300 flex space-x-8 px-2">
+                        <button onclick="switchDetailTab('deskripsi')" id="tab-btn-deskripsi" class="relative pb-3 text-xs font-bold text-gold-500 active-tab-indicator transition-all">
+                            Deskripsi Buku
+                        </button>
+                        <button onclick="switchScreen('catatan')" id="tab-btn-catatan" class="relative pb-3 text-xs font-bold text-navy-400 hover:text-navy-800 transition-all flex items-center gap-1.5">
+                            Catatan Pembaca <span class="bg-gold-500 text-[10px] text-navy-800 px-2 py-0.5 rounded-full font-sans font-extrabold detail-count-reviews-label">14</span>
+                        </button>
+                        <button onclick="switchDetailTab('video')" id="tab-btn-video" class="relative pb-3 text-xs font-bold text-navy-400 hover:text-navy-800 transition-all">
+                            Video Review (2)
+                        </button>
+                    </div>
+
+                    <!-- KONTEN TIAP TAB -->
+                    <!-- Tab 1: Deskripsi Buku -->
+                    <div id="tab-content-deskripsi" class="space-y-4 text-xs leading-relaxed text-navy-700 bg-white p-6 rounded-2xl border border-cream-200 shadow-soft block">
+                        <div class="space-y-3">
+                            <h3 class="text-sm font-bold text-navy-850">Sinopsis Resmi Novel</h3>
+                            <p class="leading-relaxed">
+                                Novel ini mengisahkan persahabatan antara Lail dan Esok yang dipertemukan oleh bencana letusan gunung berapi dahsyat di tahun 2042. Dunia yang hancur memaksa mereka bertahan hidup di pengungsian hingga saling menaruh rasa sayang yang terpendam.
+                            </p>
+                            <p class="leading-relaxed">
+                                Namun, kehidupan membawa mereka ke arah yang berbeda. Esok menjadi ilmuwan genius yang merancang pesawat penyelamat umat manusia dari kepunahan iklim global, sementara Lail memilih mengabdi pada lembaga kemanusiaan sukarelawan medis demi menghapus kepedihan batinnya lewat teknologi modifikasi ingatan.
+                            </p>
+                        </div>
+                        <div class="bg-cream-100 p-4 rounded-xl border border-cream-200 mt-4">
+                            <span class="text-gold-600 font-extrabold block mb-1">Kenapa Harus Membaca Buku Ini?</span>
+                            Buku ini memadukan imajinasi futuristik kecerdasan buatan, perubahan iklim bumi ekstrem, dan kehalusan emosi manusia dalam memaafkan masa lalu mereka.
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Video Review -->
+                    <div id="tab-content-video" class="space-y-4 hidden bg-white p-6 rounded-2xl border border-cream-200 shadow-soft">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <h3 class="text-sm font-bold text-navy-800">Video Ulasan Pilihan Pemustaka</h3>
+                            <button onclick="switchScreen('form')" class="bg-cream-100 hover:bg-cream-200 border border-cream-300 text-[11px] text-gold-600 font-bold px-4 py-2 rounded-lg transition-all flex items-center gap-1.5"><i class="fa-solid fa-video"></i> Unggah Video Review Anda</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                            <!-- Video Card 1 -->
+                            <div class="bg-cream-50 rounded-xl overflow-hidden border border-cream-200 hover:border-gold-500/40 transition-all group shadow-sm">
+                                <div class="relative bg-navy-900 h-40 flex items-center justify-center">
+                                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=400&q=80')] bg-cover opacity-20"></div>
+                                    <button class="w-12 h-12 rounded-full bg-gold-500 hover:bg-gold-600 text-navy-900 flex items-center justify-center text-sm shadow-md transition-all scale-100 group-hover:scale-110 z-10">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </button>
+                                    <span class="absolute bottom-3 right-3 bg-navy-900/80 text-[10px] text-cream-100 px-2 py-0.5 rounded font-mono font-bold">04:12</span>
+                                </div>
+                                <div class="p-4 space-y-1.5">
+                                    <h4 class="text-xs font-bold text-navy-800 leading-snug">Analisis Karakter Lail & Esok - Kedewasaan Emosi</h4>
+                                    <p class="text-[10px] text-navy-500">Oleh: Rania Putri (Sastra Indonesia)</p>
+                                    <div class="flex items-center justify-between text-[10px] text-gold-600 font-bold pt-3 border-t border-cream-200 mt-2">
+                                        <span><i class="fa-solid fa-eye mr-1"></i> 142 kali ditonton</span>
+                                        <span><i class="fa-solid fa-heart text-rose-500 mr-1"></i> 48 Suka</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Video Card 2 -->
+                            <div class="bg-cream-50 rounded-xl overflow-hidden border border-cream-200 hover:border-gold-500/40 transition-all group shadow-sm">
+                                <div class="relative bg-navy-900 h-40 flex items-center justify-center">
+                                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=400&q=80')] bg-cover opacity-20"></div>
+                                    <button class="w-12 h-12 rounded-full bg-gold-500 hover:bg-gold-600 text-navy-900 flex items-center justify-center text-sm shadow-md transition-all scale-100 group-hover:scale-110 z-10">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </button>
+                                    <span class="absolute bottom-3 right-3 bg-navy-900/80 text-[10px] text-cream-100 px-2 py-0.5 rounded font-mono font-bold">06:45</span>
+                                </div>
+                                <div class="p-4 space-y-1.5">
+                                    <h4 class="text-xs font-bold text-navy-800 leading-snug">Filosofi Hujan dan Penerimaan Kehilangan</h4>
+                                    <p class="text-[10px] text-navy-500">Oleh: Dimas Pratama (Teknik Sipil)</p>
+                                    <div class="flex items-center justify-between text-[10px] text-gold-600 font-bold pt-3 border-t border-cream-200 mt-2">
+                                        <span><i class="fa-solid fa-eye mr-1"></i> 85 kali ditonton</span>
+                                        <span><i class="fa-solid fa-heart text-rose-500 mr-1"></i> 24 Suka</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shortcut to Social Reading -->
+                    <div class="bg-gradient-to-r from-navy-800 to-navy-900 p-6 rounded-2xl border border-navy-800 flex flex-col sm:flex-row items-center justify-between gap-5 text-white shadow-soft">
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold text-gold-500 uppercase tracking-widest"><i class="fa-solid fa-comments"></i> Forum Diskusi Aktif</span>
+                            <p class="text-xs text-cream-200">Bergabunglah membaca bersama 120 mahasiswa lainnya saat ini.</p>
+                        </div>
+                        <button onclick="switchScreen('catatan')" class="bg-gold-500 hover:bg-gold-600 text-navy-800 font-extrabold text-xs px-5 py-3 rounded-xl transition-all shadow-md flex items-center">
+                            Buka Catatan Pembaca <i class="fa-solid fa-arrow-right ml-2 text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- LAYAR 3 – FITUR CATATAN PEMBACA (Social Reading) -->
+        <!-- ========================================== -->
+        <section id="screen-catatan" class="space-y-8 hidden">
+            <!-- Header Halaman Catatan -->
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-cream-300 pb-5">
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-gold-500/10 text-gold-600 border border-gold-500/20 uppercase tracking-widest">
+                        <i class="fa-solid fa-circle-nodes"></i> INOVASI UTAMA PENELITIAN
+                    </span>
+                    <h1 class="text-2xl md:text-3xl font-serif font-bold text-navy-800 flex items-center gap-2">
+                        Social Reading Hub (Catatan Pembaca)
+                    </h1>
+                    <p class="text-xs text-navy-500">Media kolaborasi akademis & ekspresi sastrawi mahasiswa terhadap berbagai koleksi buku perpustakaan.</p>
+                </div>
+                
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="bg-white px-4 py-3 rounded-xl border border-cream-200 flex flex-col justify-center text-left text-xs shadow-sm">
+                        <span class="text-[9px] text-navy-400 font-bold uppercase tracking-wider">Statistik Buku</span>
+                        <span class="text-navy-800 font-bold"><span id="reviews-counter" class="text-gold-600 font-extrabold">14</span> Catatan • <span class="text-gold-600 font-extrabold">2</span> Video</span>
+                    </div>
+                    <button onclick="switchScreen('form')" class="flex-1 md:flex-none bg-gold-500 hover:bg-gold-600 text-navy-800 font-extrabold text-xs px-5 py-3.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-pen-nib"></i> TULIS CATATAN BARU
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Sisi Kiri: Daftar Ulasan & Aktivitas Sosial (8 Kolom) -->
+                <div class="lg:col-span-8 space-y-6">
+                    
+                    <!-- Search & Filter dalam Layar -->
+                    <div class="flex items-center justify-between gap-4 bg-white p-3.5 rounded-xl border border-cream-200 shadow-sm">
+                        <span class="text-xs font-bold text-navy-800 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span> Aliran Diskusi Terkini
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button class="bg-gold-500/10 text-gold-600 border border-gold-500/20 text-[10px] font-bold px-3 py-1.5 rounded-lg">Terbaru</button>
+                            <button class="text-navy-500 text-[10px] font-semibold px-3 py-1.5 hover:text-navy-800 rounded-lg">Terpopuler</button>
+                        </div>
+                    </div>
+
+                    <!-- FEED ULASAN (Daftar Catatan Pembaca Dinamis - Terintegrasi Indikator Medsos Profesional) -->
+                    <div id="reviews-feed" class="space-y-5">
+                        <!-- Ulasan akan dirender secara dinamis oleh Javascript beserta sistem ketik komentar interaktif -->
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Panel Side Widgets (4 Kolom Sticky) -->
+                <div class="lg:col-span-4 space-y-6">
+                    
+                    <!-- PEMBACA AKTIF / TOP REVIEWERS WIDGET (Peningkatan Interaksi Pemustaka) -->
+                    <div class="bg-white p-6 rounded-2xl border border-cream-200 space-y-5 shadow-soft">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold text-navy-800 uppercase tracking-widest flex items-center gap-2">
+                                <i class="fa-solid fa-users text-gold-500"></i> Pembaca Aktif
+                            </h3>
+                            <span class="text-[9px] text-emerald-600 bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 rounded-lg font-bold uppercase tracking-wider">Top Reviewers</span>
+                        </div>
+                        <p class="text-xs text-navy-500 leading-relaxed">
+                            Apresiasi kepada rekan pemustaka dengan kontribusi pemikiran paling berpengaruh di platform.
+                        </p>
+
+                        <div class="space-y-4" id="top-reviewers-container">
+                            <!-- Loop Pembaca Aktif -->
+                            <div class="flex items-center justify-between bg-cream-50/50 p-3 rounded-xl border border-cream-200/50">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" class="w-9 h-9 rounded-lg object-cover shadow-sm">
+                                    <div>
+                                        <h4 class="text-xs font-bold text-navy-800 leading-snug">Dian Sastro</h4>
+                                        <p class="text-[9px] text-navy-400 font-semibold">18 Catatan • 3 Video</p>
+                                    </div>
+                                </div>
+                                <button onclick="toggleFollow(this)" class="text-[10px] font-bold text-gold-600 border border-gold-500/30 hover:bg-gold-500 hover:text-navy-950 transition-all px-3 py-1.5 rounded-lg">
+                                    + Ikuti
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-cream-50/50 p-3 rounded-xl border border-cream-200/50">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" class="w-9 h-9 rounded-lg object-cover shadow-sm">
+                                    <div>
+                                        <h4 class="text-xs font-bold text-navy-800 leading-snug">Budi Sudarsono</h4>
+                                        <p class="text-[9px] text-navy-400 font-semibold">12 Catatan • 1 Video</p>
+                                    </div>
+                                </div>
+                                <button onclick="toggleFollow(this)" class="text-[10px] font-bold text-gold-600 border border-gold-500/30 hover:bg-gold-500 hover:text-navy-950 transition-all px-3 py-1.5 rounded-lg">
+                                    + Ikuti
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-cream-50/50 p-3 rounded-xl border border-cream-200/50">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" class="w-9 h-9 rounded-lg object-cover shadow-sm">
+                                    <div>
+                                        <h4 class="text-xs font-bold text-navy-800 leading-snug">Rania Putri</h4>
+                                        <p class="text-[9px] text-navy-400 font-semibold">9 Catatan • 2 Video</p>
+                                    </div>
+                                </div>
+                                <button onclick="toggleFollow(this)" class="text-[10px] font-bold text-gold-600 border border-gold-500/30 hover:bg-gold-500 hover:text-navy-950 transition-all px-3 py-1.5 rounded-lg">
+                                    + Ikuti
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KUTIPAN FAVORIT PEMUSTAKA WIDGET -->
+                    <div class="bg-white p-6 rounded-2xl border border-cream-200 space-y-5 shadow-soft">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold text-navy-800 uppercase tracking-widest flex items-center gap-2">
+                                <i class="fa-solid fa-star text-gold-500"></i> Kutipan Terpilih
+                            </h3>
+                            <span class="text-[9px] text-gold-600 bg-gold-500/10 border border-gold-500/20 px-2.5 py-0.5 rounded-lg font-bold uppercase tracking-wider">Favorit</span>
+                        </div>
+                        
+                        <p class="text-xs text-navy-500 leading-relaxed">
+                            Konsep fitur ini terinspirasi dari kebiasaan pemustaka terdahulu meninggalkan catatan kecil fisik di dalam halaman buku untuk dibaca pemustaka berikutnya.
+                        </p>
+
+                        <!-- Box Kutipan Utama -->
+                        <div id="quotes-container" class="space-y-4">
+                            <div class="bg-cream-50 p-5 rounded-xl border border-cream-200 relative shadow-sm">
+                                <span class="text-3xl text-gold-500 font-serif absolute -top-1 left-2 opacity-30">“</span>
+                                <p class="text-xs font-serif italic text-navy-800 leading-relaxed pl-4">
+                                    "Bukan tentang seberapa pedih ingatan tersebut, melainkan tentang seberapa dalam kita bisa merelakan kepedihan tersebut pergi."
+                                </p>
+                                <span class="text-[10px] text-navy-400 font-bold block text-right mt-3">— Lail, hlm. 142</span>
+                            </div>
+
+                            <div class="bg-cream-50 p-5 rounded-xl border border-cream-200 relative shadow-sm">
+                                <span class="text-3xl text-gold-500 font-serif absolute -top-1 left-2 opacity-30">“</span>
+                                <p class="text-xs font-serif italic text-navy-800 leading-relaxed pl-4">
+                                    "Sebab, pada akhir kisah, hujan mengajarkan kita tentang keikhlasan untuk jatuh berulang-ulang tanpa pernah mengeluh."
+                                </p>
+                                <span class="text-[10px] text-navy-400 font-bold block text-right mt-3">— Tere Liye, hlm. 320</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hubungan Antara Pembaca Indicator -->
+                    <div class="bg-navy-800 text-white p-6 rounded-2xl border border-navy-800 space-y-3 shadow-soft">
+                        <span class="text-[10px] font-bold text-gold-500 uppercase tracking-widest block"><i class="fa-solid fa-chart-line mr-1.5"></i> Dampak Fitur Penelitian</span>
+                        <p class="text-xs text-cream-200 leading-relaxed font-light">
+                            Interaksi akademik antarpembaca meningkat sebesar <span class="text-white font-extrabold text-sm underline decoration-gold-500 decoration-2">74%</span> sejak sistem digital library beralih mengimplementasikan social reading hub terintegrasi ini.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- LAYAR 4 – FORM TULIS ULASAN DAN VIDEO REVIEW -->
+        <!-- ========================================== -->
+        <section id="screen-form" class="space-y-6 hidden max-w-3xl mx-auto">
+            
+            <div class="space-y-1">
+                <span class="text-xs font-bold text-gold-500 uppercase tracking-widest"><i class="fa-solid fa-plus-circle"></i> Berkontribusi</span>
+                <h1 class="text-2xl md:text-3xl font-serif font-bold text-navy-800">Bagikan Pengalaman Membaca Anda</h1>
+                <p class="text-xs text-navy-500">Kontribusi Anda akan dipajang secara langsung di tab Catatan Pembaca untuk meningkatkan kolaborasi antarpemustaka.</p>
+            </div>
+
+            <!-- Form Card (Elegant White Card layout) -->
+            <form onsubmit="handleSubmitReview(event)" class="bg-white p-6 md:p-8 rounded-2xl border border-cream-200 space-y-6 shadow-soft">
+                <!-- Row 1: Pilih Buku & Rating Bintang (Interactive) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider">Judul Koleksi Buku</label>
+                        <!-- Dropdown Berubah Menjadi Fleksibel & Dapat Menambahkan Buku Lain -->
+                        <select id="select-book" onchange="handleBookSelectChange(this)" class="w-full bg-cream-50 border border-cream-200 rounded-xl py-3 px-4 text-xs text-navy-800 focus:outline-none focus:border-gold-500 shadow-sm font-semibold">
+                            <option value="Hujan - Tere Liye">Hujan - Tere Liye</option>
+                            <option value="Bumi Manusia - Pramoedya Ananta Toer">Bumi Manusia - Pramoedya Ananta Toer</option>
+                            <option value="Rekayasa Sistem Informasi - Dr. Doni Setiawan">Rekayasa Sistem Informasi - Dr. Doni Setiawan</option>
+                            <option value="custom">+ Tambah Judul Buku Lain...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider">Rating Penilaian Anda</label>
+                        <div class="flex items-center space-x-2 h-11">
+                            <!-- Interactive Star Selection -->
+                            <button type="button" onclick="setRating(1)" class="star-btn text-2xl text-gold-500 transition-all hover:scale-115"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setRating(2)" class="star-btn text-2xl text-gold-500 transition-all hover:scale-115"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setRating(3)" class="star-btn text-2xl text-gold-500 transition-all hover:scale-115"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setRating(4)" class="star-btn text-2xl text-gold-500 transition-all hover:scale-115"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setRating(5)" class="star-btn text-2xl text-gold-500 transition-all hover:scale-115"><i class="fa-solid fa-star"></i></button>
+                            <span class="text-xs text-navy-500 ml-2 font-bold" id="rating-text">(5 / 5)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Khusus Buku Kustom (Muncul jika "+ Tambah Judul Buku Lain" dipilih) -->
+                <div id="custom-book-container" class="hidden space-y-2 animate-fade-in">
+                    <label class="block text-xs font-bold text-gold-600 uppercase tracking-wider"><i class="fa-solid fa-folder-plus mr-1.5"></i> Judul & Penulis Buku Baru</label>
+                    <input type="text" id="input-custom-book" placeholder="Contoh: Laut Bercerita - Leila S. Chudori" class="w-full bg-cream-50 border border-cream-200 rounded-xl py-3 px-4 text-xs text-navy-850 focus:outline-none focus:border-gold-500 shadow-sm placeholder-navy-300 font-semibold">
+                </div>
+
+                <!-- Row 2: Judul Ulasan & Kutipan -->
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider">Judul Singkat Catatan</label>
+                        <input type="text" id="input-title" required placeholder="Contoh: Analisis Nilai Filsafat atau Perspektif Sosio-Politik..." class="w-full bg-cream-50 border border-cream-200 rounded-xl py-3 px-4 text-xs text-navy-800 focus:outline-none focus:border-gold-500 shadow-sm placeholder-navy-300">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider">Catatan Pengalaman Membaca (Konten Utama)</label>
+                        <textarea id="input-content" required rows="4" placeholder="Tulis analisis mendalam Anda mengenai tema, penulisan, atau nilai moral buku ini..." class="w-full bg-cream-50 border border-cream-200 rounded-xl py-3 px-4 text-xs text-navy-800 focus:outline-none focus:border-gold-500 shadow-sm placeholder-navy-300"></textarea>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider">Kutipan Favorit Saya (Tuliskan Beserta Halaman)</label>
+                        <input type="text" id="input-quote" placeholder="Contoh: 'Hujan selalu menyisakan genangan, tetapi kenangan selalu menyisakan keindahan.' - hlm. 120" class="w-full bg-cream-50 border border-cream-200 rounded-xl py-3 px-4 text-xs text-navy-800 focus:outline-none focus:border-gold-500 shadow-sm placeholder-navy-300">
+                    </div>
+                </div>
+
+                <!-- Row 3: Simulasi Video Review Upload -->
+                <div class="space-y-3">
+                    <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider">Tambahkan Video Review (Opsional - MP4/MOV)</label>
+                    
+                    <div class="bg-cream-50 border-2 border-dashed border-cream-300 rounded-2xl p-6 text-center space-y-4 flex flex-col items-center justify-center relative cursor-pointer hover:border-gold-500 transition-all" onclick="simulateVideoUpload()">
+                        <div class="w-12 h-12 bg-gold-500/10 text-gold-600 rounded-full flex items-center justify-center text-lg shadow-sm" id="upload-icon-container">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <div class="space-y-1" id="upload-text-container">
+                            <p class="text-xs text-navy-800 font-bold">Tekan untuk mengunggah rekaman video ulasan Anda</p>
+                            <p class="text-[10px] text-navy-400 font-medium">Format yang didukung: MP4, MOV, Maksimal durasi 5 Menit</p>
+                        </div>
+                        
+                        <!-- Video Preview Container -->
+                        <div id="video-preview-box" class="hidden w-full max-w-sm bg-white border border-cream-200 p-4 rounded-xl space-y-3 shadow-md">
+                            <div class="relative bg-navy-900 h-32 rounded-lg flex items-center justify-center overflow-hidden border border-cream-200">
+                                <!-- Waveform simulation represent video preview -->
+                                <div class="flex items-center space-x-1.5 justify-center py-4 w-full h-full opacity-65 bg-gold-500/10">
+                                    <span class="w-1.5 bg-gold-500 h-8 rounded-full animate-bounce"></span>
+                                    <span class="w-1.5 bg-gold-500 h-12 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+                                    <span class="w-1.5 bg-gold-500 h-16 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                                    <span class="w-1.5 bg-gold-600 h-14 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                                    <span class="w-1.5 bg-gold-500 h-10 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+                                    <span class="w-1.5 bg-gold-500 h-8 rounded-full animate-bounce" style="animation-delay: 0.5s"></span>
+                                </div>
+                                <span class="absolute bottom-3 left-3 bg-gold-500 text-navy-900 font-extrabold text-[8px] px-2.5 py-1 rounded-lg uppercase tracking-wider flex items-center gap-1.5 shadow-md">
+                                    <span class="w-2 h-2 bg-navy-950 rounded-full animate-ping"></span> Preview Video Siap
+                                </span>
+                                <button type="button" onclick="cancelUploadedVideo(event)" class="absolute top-3 right-3 bg-rose-600 hover:bg-rose-750 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs transition-all shadow-md"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] font-semibold text-navy-500">
+                                <span class="text-navy-800 font-bold" id="video-file-name"><i class="fa-solid fa-video mr-1.5 text-gold-500"></i> REVIEW_VIDEO_LITERA_HUJAN.mp4</span>
+                                <span>14.2 MB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Form Buttons -->
+                <div class="flex items-center justify-end space-x-3 pt-4 border-t border-cream-200">
+                    <button type="button" onclick="switchScreen('catatan')" class="bg-cream-100 hover:bg-cream-200 border border-cream-300 text-navy-800 font-bold text-xs px-5 py-3 rounded-xl transition-all">Batal</button>
+                    <button type="submit" class="bg-gold-500 hover:bg-gold-600 text-navy-800 font-extrabold text-xs px-8 py-3.5 rounded-xl transition-all shadow-md shadow-gold-500/10">KIRIM CATATAN & REVIEW</button>
+                </div>
+            </form>
+        </section>
+
+    </div>
+</main>
+
+<!-- NOTIFIKASI POPUP (Simulasi Toast) -->
+<div id="ui-toast" class="hidden fixed bottom-6 right-6 bg-navy-800 border-l-4 border-gold-500 text-white text-xs px-5 py-4 rounded-xl shadow-2xl z-50 flex items-center space-x-3.5 max-w-sm transition-all duration-300">
+    <div class="w-6 h-6 bg-gold-500 text-navy-900 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0"><i class="fa-solid fa-check"></i></div>
+    <div>
+        <p class="font-extrabold text-cream-100" id="toast-title">Notifikasi</p>
+        <p class="text-[10px] text-cream-300 font-light mt-0.5" id="toast-desc">Deskripsi notifikasi</p>
+    </div>
+</div>
+
+<!-- JAVASCRIPT STATE MANAGEMENT (Fully Interactive SPA Controller) -->
+<script>
+    // State Aplikasi Global (Telah Diubah Sesuai Request Komentar & Nama Profil)
+    const State = {
+        currentScreen: 'beranda',
+        activeDetailTab: 'deskripsi',
+        selectedRating: 5,
+        videoUploaded: false,
+        totalReviewsCount: 14,
+        reviews: [
+            {
+                id: 1,
+                author: "Dian Sastrowardoyo",
+                role: "Mahasiswa Sastra Indonesia • Verified Reader",
+                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80",
+                bookTitle: "Hujan - Tere Liye",
+                rating: 5,
+                content: "Saya sangat menyukai metafora Letusan Gunung Berapi dan Hujan di dalam buku ini. Tere Liye berhasil menyimbolkan bahwa kehancuran terbesar bukanlah bencana alam, melainkan ketidakmampuan kita untuk memaafkan diri sendiri dan berdamai dengan kenangan pahit masa lalu.",
+                likes: 48,
+                liked: false,
+                comments: [
+                    { id: 1, author: "Budi Sudarsono", role: "Mahasiswa Ilmu Lingkungan", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80", content: "Sepakat sekali! Analisis metaforanya sangat tajam dan mengena.", date: "1 jam yang lalu" },
+                    { id: 2, author: "Rania Putri", role: "Mahasiswi Sastra", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80", content: "Karakter Lail memang mewakili proses penerimaan diri yang luar biasa panjang.", date: "45 menit yang lalu" }
+                ],
+                saved: false
+            },
+            {
+                id: 2,
+                author: "Budi Sudarsono",
+                role: "Mahasiswa Ilmu Lingkungan",
+                avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+                bookTitle: "Bumi Manusia - Pramoedya Ananta Toer",
+                rating: 4,
+                content: "Latar fiksi ilmiah masa depan (tahun 2042) digambarkan dengan cerdas. Cara Tere Liye menyoroti pemanasan iklim global dan kecerdasan buatan super yang mengontrol emosi perkotaan sangat relevan untuk diteliti dalam konteks ilmu sosiologi teknologi hari ini.",
+                likes: 24,
+                liked: false,
+                comments: [
+                    { id: 1, author: "Dian Sastrowardoyo", role: "Verified Reader", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80", content: "Betul, aspek sosiologi-teknologi di era futuristik ini jarang dikupas sehalus ini.", date: "2 jam yang lalu" }
+                ],
+                saved: true
+            }
+        ]
+    };
+
+    // Berpindah Layar (SPA Logic)
+    function switchScreen(screenId) {
+        // Hide all screens
+        document.getElementById('screen-beranda').classList.replace('block', 'hidden');
+        document.getElementById('screen-detail').classList.replace('block', 'hidden');
+        document.getElementById('screen-catatan').classList.replace('block', 'hidden');
+        document.getElementById('screen-form').classList.replace('block', 'hidden');
+
+        // Show active screen
+        document.getElementById(`screen-${screenId}`).classList.replace('hidden', 'block');
+        State.currentScreen = screenId;
+
+        // Reset sidebar button active styling to premium gold/navy style
+        const buttons = ['beranda', 'detail', 'catatan', 'form'];
+        buttons.forEach(btn => {
+            const btnEl = document.getElementById(`btn-scen-${btn}`);
+            if (btn === screenId) {
+                btnEl.className = "w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all bg-gold-500 text-navy-900 font-bold text-xs shadow-lg shadow-gold-500/15";
+            } else {
+                btnEl.className = "w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-all bg-navy-800/40 text-navy-300 hover:bg-navy-800 hover:text-white font-medium text-xs border border-transparent hover:border-navy-700/50";
+            }
+        });
+
+        // Scroll to top of main area
+        document.querySelector('main').scrollTop = 0;
+    }
+
+    // Navigasi masuk ke detail buku dari home
+    function goToBookDetail(bookId) {
+        switchScreen('detail');
+    }
+
+    // Switch Tab pada Detail Buku (Layar 2)
+    function switchDetailTab(tabId) {
+        // Tabs content toggling
+        document.getElementById('tab-content-deskripsi').classList.replace('block', 'hidden');
+        document.getElementById('tab-content-video').classList.replace('block', 'hidden');
+
+        document.getElementById(`tab-content-${tabId}`).classList.replace('hidden', 'block');
+
+        // Indicator styling
+        document.getElementById('tab-btn-deskripsi').className = "relative pb-3 text-xs font-bold text-navy-400 hover:text-navy-850 transition-all";
+        document.getElementById('tab-btn-video').className = "relative pb-3 text-xs font-bold text-navy-400 hover:text-navy-850 transition-all";
+
+        document.getElementById(`tab-btn-${tabId}`).className = "relative pb-3 text-xs font-bold text-gold-500 active-tab-indicator transition-all";
+        State.activeDetailTab = tabId;
+    }
+
+    // Mengatur Event Pilihan Dropdown Buku (Mendukung Custom Book Baru)
+    function handleBookSelectChange(selectEl) {
+        const customContainer = document.getElementById('custom-book-container');
+        const customInput = document.getElementById('input-custom-book');
+        
+        if (selectEl.value === 'custom') {
+            customContainer.classList.remove('hidden');
+            customInput.required = true;
+            customInput.focus();
+        } else {
+            customContainer.classList.add('hidden');
+            customInput.required = false;
+            customInput.value = '';
+        }
+    }
+
+    // Pengaturan Penilaian Bintang pada Form (Layar 4)
+    function setRating(ratingValue) {
+        State.selectedRating = ratingValue;
+        const starButtons = document.querySelectorAll('.star-btn');
+        starButtons.forEach((btn, index) => {
+            if (index < ratingValue) {
+                btn.innerHTML = `<i class="fa-solid fa-star"></i>`;
+                btn.className = "star-btn text-2xl text-gold-500 transition-all hover:scale-115";
+            } else {
+                btn.innerHTML = `<i class="fa-regular fa-star"></i>`;
+                btn.className = "star-btn text-2xl text-cream-400 transition-all hover:scale-115";
+            }
+        });
+        document.getElementById('rating-text').textContent = `(${ratingValue} / 5)`;
+    }
+
+    // Simulasi Pengunggahan File Video (Layar 4)
+    function simulateVideoUpload() {
+        if (State.videoUploaded) return; // ignore if already loaded
+
+        // Simulate choosing a file
+        document.getElementById('upload-icon-container').classList.add('hidden');
+        document.getElementById('upload-text-container').classList.add('hidden');
+        document.getElementById('video-preview-box').classList.remove('hidden');
+        State.videoUploaded = true;
+
+        showToast("Video Berhasil Dipilih", "LiteraHub berhasil memvalidasi dan membuat preview simulasi rekaman video review Anda.");
+    }
+
+    // Batalkan Pengunggahan File Video
+    function cancelUploadedVideo(event) {
+        event.stopPropagation(); // prevent triggering parent upload click
+        document.getElementById('upload-icon-container').classList.remove('hidden');
+        document.getElementById('upload-text-container').classList.remove('hidden');
+        document.getElementById('video-preview-box').classList.add('hidden');
+        State.videoUploaded = false;
+    }
+
+    // Mengirim Form Kontribusi Baru (Real-Time Rendering ke Layar 3!)
+    function handleSubmitReview(event) {
+        event.preventDefault();
+
+        const selectBook = document.getElementById('select-book');
+        const customBookInput = document.getElementById('input-custom-book');
+        
+        // Menentukan judul buku yang berkontribusi (apakah kustom atau pilihan dropdown)
+        let chosenBookTitle = selectBook.value;
+        if (chosenBookTitle === 'custom') {
+            chosenBookTitle = customBookInput.value.trim() || "Koleksi Buku Baru";
+            
+            // Tambahkan buku baru ini ke daftar opsi dropdown agar bisa dipilih lagi nanti
+            const newOption = document.createElement('option');
+            newOption.value = chosenBookTitle;
+            newOption.textContent = chosenBookTitle;
+            selectBook.insertBefore(newOption, selectBook.lastElementChild);
+        }
+
+        const titleVal = document.getElementById('input-title').value;
+        const contentVal = document.getElementById('input-content').value;
+        const quoteVal = document.getElementById('input-quote').value;
+
+        // Buat review object baru (Telah Diubah Penulisnya ke Zakiah - Mahasiswi Ilmu Perpustakaan)
+        const newReview = {
+            id: Date.now(),
+            author: "Zakiah (Anda)",
+            role: "Mahasiswi Ilmu Perpustakaan • Pembaca LiteraHub",
+            avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+            bookTitle: chosenBookTitle,
+            rating: State.selectedRating,
+            content: `"${titleVal}" - ${contentVal}`,
+            likes: 0,
+            liked: false,
+            comments: [],
+            saved: false
+        };
+
+        // Masukkan di baris teratas feed ulasan
+        State.reviews.unshift(newReview);
+        State.totalReviewsCount++;
+
+        // Sync visual labels
+        updateCounters();
+
+        // Jika ada kutipan masukan, tambahkan ke widget Kutipan Favorit di Layar 3
+        if (quoteVal.trim() !== "") {
+            const container = document.getElementById('quotes-container');
+            const quoteDiv = document.createElement('div');
+            quoteDiv.className = "bg-cream-50 p-5 rounded-xl border border-cream-200 relative shadow-sm transition-all";
+            quoteDiv.innerHTML = `
+                <span class="text-3xl text-gold-500 font-serif absolute -top-1 left-2 opacity-30">“</span>
+                <p class="text-xs font-serif italic text-navy-800 leading-relaxed pl-4">
+                    "${quoteVal}"
+                </p>
+                <span class="text-[10px] text-navy-400 font-bold block text-right mt-3">— Kontribusi Anda (${chosenBookTitle.split('-')[0].trim()})</span>
+            `;
+            container.insertBefore(quoteDiv, container.firstChild);
+        }
+
+        // Render Ulang Feed Ulasan di Layar 3
+        renderReviews();
+
+        // Bersihkan Form
+        document.getElementById('input-title').value = '';
+        document.getElementById('input-content').value = '';
+        document.getElementById('input-quote').value = '';
+        selectBook.value = selectBook.options[0].value;
+        handleBookSelectChange(selectBook);
+        
+        if (State.videoUploaded) {
+            cancelUploadedVideo(event);
+        }
+
+        // Tampilkan feedback sukses
+        showToast("Review Berhasil Dikirim!", "Terima kasih telah berpartisipasi menciptakan budaya membaca yang interaktif.");
+
+        // Beralih secara otomatis ke Layar 3 (Catatan Pembaca) untuk melihat hasilnya
+        setTimeout(() => {
+            switchScreen('catatan');
+        }, 800);
+    }
+
+    // Update ulasan dan ulasan di badge & counters
+    function updateCounters() {
+        document.querySelectorAll('.summary-reviews-count').forEach(el => el.textContent = State.totalReviewsCount);
+        document.querySelectorAll('.detail-count-reviews-label').forEach(el => el.textContent = State.totalReviewsCount);
+        const tracker = document.getElementById('reviews-counter');
+        if (tracker) tracker.textContent = State.totalReviewsCount;
+    }
+
+    // Render Ulasan ke Feed Layar 3 (Social-Media Style dengan Kolom Komentar yang Bisa Diketik)
+    function renderReviews() {
+        const feed = document.getElementById('reviews-feed');
+        feed.innerHTML = ''; // bersihkan
+
+        State.reviews.forEach(rev => {
+            let starsMarkup = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rev.rating) {
+                    starsMarkup += `<i class="fa-solid fa-star text-gold-500 mr-0.5"></i>`;
+                } else {
+                    starsMarkup += `<i class="fa-regular fa-star text-cream-400 mr-0.5"></i>`;
+                }
+            }
+
+            // Render riwayat komentar untuk ulasan ini
+            let commentsListHtml = '';
+            rev.comments.forEach(c => {
+                commentsListHtml += `
+                    <div class="flex items-start space-x-3 bg-cream-50/50 p-3 rounded-xl border border-cream-200/50 text-xs text-navy-700">
+                        <img src="${c.avatar}" class="w-7 h-7 rounded-lg object-cover shadow-sm border border-cream-200">
+                        <div class="flex-1 space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-navy-800">${c.author}</span>
+                                <span class="text-[9px] text-navy-400">${c.date}</span>
+                            </div>
+                            <p class="text-[11px] leading-relaxed">${c.content}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const card = document.createElement('div');
+            card.className = "bg-white p-6 rounded-2xl border border-cream-200 space-y-4 shadow-soft hover:shadow-card-hover transition-all";
+            card.innerHTML = `
+                <!-- Bagian Pengguna & Rating -->
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center space-x-3.5">
+                        <img src="${rev.avatar}" alt="Avatar" class="w-11 h-11 rounded-xl object-cover border border-cream-200 shadow-sm">
+                        <div>
+                            <h4 class="text-xs font-bold text-navy-800">${rev.author}</h4>
+                            <p class="text-[10px] text-gold-500 font-bold uppercase tracking-wider">${rev.role}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-xs">
+                        ${starsMarkup}
+                        <span class="text-[10px] text-navy-400 font-bold ml-1.5">(${rev.rating} / 5)</span>
+                    </div>
+                </div>
+
+                <!-- Buku yang Diulas Info -->
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-navy-50 text-navy-700 border border-navy-100">
+                    <i class="fa-solid fa-book text-[9px] text-gold-500"></i> ${rev.bookTitle}
+                </div>
+
+                <!-- Konten Ulasan -->
+                <p class="text-xs text-navy-700 leading-relaxed italic border-l-2 border-cream-300 pl-4 py-1">
+                    "${rev.content}"
+                </p>
+
+                <!-- Bar Interaksi Sosial Modern (Medsos Style namun tetap Profesional) -->
+                <div class="pt-3.5 border-t border-cream-200 flex items-center justify-between text-xs text-navy-500">
+                    <div class="flex items-center space-x-5">
+                        <!-- Tombol Suka (❤️) -->
+                        <button onclick="likeReview(${rev.id}, this)" class="flex items-center gap-2 hover:text-rose-500 transition-all font-bold text-[11px] ${rev.liked ? 'text-rose-500 font-extrabold' : ''}">
+                            <i class="${rev.liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} text-xs"></i> 
+                            Suka (<span class="like-count">${rev.likes}</span>)
+                        </button>
+                        <!-- Tombol Komentar (💬) - Toggles Comment Section -->
+                        <button onclick="toggleCommentsContainer(${rev.id})" class="flex items-center gap-2 hover:text-navy-800 transition-all font-bold text-[11px]">
+                            <i class="fa-regular fa-comment text-xs"></i> 
+                            Komentar (<span id="comment-count-label-${rev.id}">${rev.comments.length}</span>)
+                        </button>
+                    </div>
+                    
+                    <!-- Tombol Simpan (🔖) -->
+                    <button onclick="toggleSaveReview(${rev.id}, this)" class="flex items-center gap-1.5 hover:text-gold-600 transition-all font-bold text-[11px] ${rev.saved ? 'text-gold-500' : ''}">
+                        <i class="${rev.saved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark'} text-xs"></i> 
+                        <span>${rev.saved ? 'Disimpan' : 'Simpan'}</span>
+                    </button>
+                </div>
+
+                <!-- AREA KOMENTAR INTERAKTIF YANG BISA DIKETIK -->
+                <div id="comments-section-${rev.id}" class="hidden pt-4 border-t border-cream-200/60 space-y-4 animate-fade-in bg-cream-50/20 p-4 rounded-xl">
+                    <h5 class="text-xs font-bold text-navy-800"><i class="fa-regular fa-comments mr-1.5 text-gold-500"></i> Komentar Pemustaka</h5>
+                    
+                    <!-- Daftar Komentar Riwayat -->
+                    <div id="comments-list-${rev.id}" class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                        ${commentsListHtml || '<p class="text-[10px] text-navy-400 italic">Belum ada komentar. Jadilah yang pertama memberikan tanggapan akademik!</p>'}
+                    </div>
+
+                    <!-- Input Komentar Baru -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" class="w-8 h-8 rounded-lg object-cover border border-cream-200 shadow-sm shrink-0">
+                        <div class="flex-1 flex gap-2">
+                            <input type="text" id="comment-input-field-${rev.id}" placeholder="Tulis komentar/tanggapan logis Anda..." class="flex-1 bg-white border border-cream-200 rounded-xl py-2 px-3.5 text-xs text-navy-850 placeholder-navy-350 focus:outline-none focus:border-gold-500 shadow-inner">
+                            <button onclick="submitNewComment(${rev.id})" class="bg-navy-800 hover:bg-navy-900 text-white font-extrabold text-[11px] px-4 py-2 rounded-xl transition-all shadow-sm">Kirim</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            feed.appendChild(card);
+        });
+    }
+
+    // Toggle Tampilan Kontainer Komentar
+    function toggleCommentsContainer(reviewId) {
+        const commentSection = document.getElementById(`comments-section-${reviewId}`);
+        if (commentSection.classList.contains('hidden')) {
+            commentSection.classList.remove('hidden');
+        } else {
+            commentSection.classList.add('hidden');
+        }
+    }
+
+    // Mengirim dan Menampilkan Komentar Baru yang Diketik (Zakiah)
+    function submitNewComment(reviewId) {
+        const inputField = document.getElementById(`comment-input-field-${reviewId}`);
+        const textValue = inputField.value.trim();
+
+        if (textValue === '') {
+            showToast("Gagal Mengirim", "Silakan ketikkan teks komentar Anda terlebih dahulu.");
+            return;
+        }
+
+        const review = State.reviews.find(r => r.id === reviewId);
+        if (review) {
+            // Push komentar baru dari Zakiah ke dalam array comments ulasan terpilih
+            const newCommentObj = {
+                id: Date.now(),
+                author: "Zakiah (Anda)",
+                role: "Mahasiswi Ilmu Perpustakaan",
+                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+                content: textValue,
+                date: "Baru saja"
+            };
+
+            review.comments.push(newCommentObj);
+            
+            // Bersihkan input
+            inputField.value = '';
+
+            // Update Label Jumlah Komentar secara langsung
+            document.getElementById(`comment-count-label-${reviewId}`).textContent = review.comments.length;
+
+            // Render ulang isi daftar komentar khusus untuk ulasan ini saja secara dinamis
+            renderReviewCommentsOnly(reviewId, review.comments);
+
+            showToast("Komentar Dikirim!", "Komentar ilmiah Anda berhasil dipublikasikan pada ulasan.");
+        }
+    }
+
+    // Memperbarui Konten Daftar Komentar secara Spesifik
+    function renderReviewCommentsOnly(reviewId, commentsArray) {
+        const commentsListContainer = document.getElementById(`comments-list-${reviewId}`);
+        let commentsListHtml = '';
+
+        commentsArray.forEach(c => {
+            commentsListHtml += `
+                <div class="flex items-start space-x-3 bg-cream-50/50 p-3 rounded-xl border border-cream-200/50 text-xs text-navy-700 animate-fade-in">
+                    <img src="${c.avatar}" class="w-7 h-7 rounded-lg object-cover shadow-sm border border-cream-200">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-navy-800">${c.author}</span>
+                            <span class="text-[9px] text-navy-400">${c.date}</span>
+                        </div>
+                        <p class="text-[11px] leading-relaxed">${c.content}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        commentsListContainer.innerHTML = commentsListHtml;
+        commentsListContainer.scrollTop = commentsListContainer.scrollHeight; // Auto scroll to newest comment
+    }
+
+    // Fungsi Menyukai Ulasan (Like Counter)
+    function likeReview(id, buttonEl) {
+        const review = State.reviews.find(r => r.id === id);
+        if (review) {
+            if (!review.liked) {
+                review.likes++;
+                review.liked = true;
+                buttonEl.classList.add('text-rose-500', 'font-extrabold');
+                buttonEl.querySelector('i').className = 'fa-solid fa-heart';
+            } else {
+                review.likes--;
+                review.liked = false;
+                buttonEl.classList.remove('text-rose-500', 'font-extrabold');
+                buttonEl.querySelector('i').className = 'fa-regular fa-heart';
+            }
+            buttonEl.querySelector('.like-count').textContent = review.likes;
+            showToast(review.liked ? "Menyukai Ulasan" : "Batal Menyukai", `Ulasan dari ${review.author} berhasil diperbarui.`);
+        }
+    }
+
+    // Fungsi Menyimpan Ulasan (Simpan/Bookmark)
+    function toggleSaveReview(id, buttonEl) {
+        const review = State.reviews.find(r => r.id === id);
+        if (review) {
+            review.saved = !review.saved;
+            const icon = buttonEl.querySelector('i');
+            const textSpan = buttonEl.querySelector('span');
+            
+            if (review.saved) {
+                buttonEl.classList.add('text-gold-500');
+                icon.className = 'fa-solid fa-bookmark text-xs';
+                textSpan.textContent = 'Disimpan';
+                showToast("Berhasil Disimpan", `Ulasan ${review.author} disimpan di dalam daftar bacaan pribadi.`);
+            } else {
+                buttonEl.classList.remove('text-gold-500');
+                icon.className = 'fa-regular fa-bookmark text-xs';
+                textSpan.textContent = 'Simpan';
+                showToast("Batal Disimpan", "Ulasan dihapus dari daftar simpan.");
+            }
+        }
+    }
+
+    // Fungsi Tombol Ikuti (Follow) pada Pembaca Aktif
+    function toggleFollow(btn) {
+        if (btn.textContent.trim() === '+ Ikuti') {
+            btn.className = "text-[10px] font-bold bg-navy-800 text-white transition-all px-3 py-1.5 rounded-lg";
+            btn.textContent = 'Mengikuti';
+            showToast("Mengikuti Rekan Pemustaka", "Anda akan menerima notifikasi setiap ulasan baru dari pemustaka ini.");
+        } else {
+            btn.className = "text-[10px] font-bold text-gold-600 border border-gold-500/30 hover:bg-gold-500 hover:text-navy-950 transition-all px-3 py-1.5 rounded-lg";
+            btn.textContent = '+ Ikuti';
+            showToast("Batal Mengikuti", "Anda telah berhenti berlangganan ulasan pemustaka ini.");
+        }
+    }
+
+    // Simulasi Meminjam Buku
+    function simulateBorrow() {
+        showToast("Baca Buku Digital", "Buku 'Hujan' karya Tere Liye berhasil dipinjam dan siap dibaca di reader digital Anda.");
+    }
+
+    // Simulasi Bookmark / Simpan Rak Buku
+    function simulateBookmark() {
+        showToast("Tersimpan di Rak", "Koleksi berhasil disematkan ke dalam daftar bacaan pribadi Anda.");
+    }
+
+    // Pemicu Toast Feedback Notifikasi
+    function showToast(title, desc) {
+        const toast = document.getElementById('ui-toast');
+        document.getElementById('toast-title').textContent = title;
+        document.getElementById('toast-desc').textContent = desc;
+
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+            toast.classList.add('hidden');
+        }, 3000);
+    }
+
+    // Inisialisasi awal saat halaman termuat
+    window.onload = function() {
+        renderReviews();
+        updateCounters();
+        // Default star set to 5
+        setRating(5);
+    }
+</script>
+</body>
+</html>
